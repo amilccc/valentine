@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Nathaly ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #ffebee;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 { color: #d32f2f; font-size: 1.8rem; margin-bottom: 10px; }
+        p { color: #555; font-size: 1.1rem; }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background-color: #ff4081; color: white; font-weight: bold; }
+        #noBtn { background-color: #9e9e9e; color: white; }
+
+        .opciones-comida {
+            display: grid;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .lugar-btn {
+            background-color: #fff;
+            color: #d32f2f;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 1rem;
+        }
+
+        /* Estilos del Modal */
+        #confirmModal {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border: 3px solid #ff4081;
+            padding: 20px;
+            border-radius: 20px;
+            width: 85%;
+            z-index: 30;
+            box-shadow: 0 0 100px rgba(0,0,0,0.2);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 20;
+        }
+
+        .heart {
+            position: fixed;
+            color: #ff4081;
+            font-size: 20px;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+        
+        .hidden { display: none; }
+        .gif-main { width: 100%; max-width: 180px; border-radius: 20px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div id="pantalla1">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCH&ep=v1_internal_gif_by_id/c7wa0O5K7Y4f5D2fD/giphy.gif" class="gif-main">
+            <h1>Hola Nathaly... ❤️</h1>
+            <p>¿Quieres ser mi Valentine este año?</p>
+            <div class="buttons">
+                <button id="yesBtn">¡SÍ! 😍</button>
+                <button id="noBtn">No 😢</button>
+            </div>
+        </div>
+
+        <div id="pantalla2" class="hidden">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCH&ep=v1_internal_gif_by_id/vVf07I7N6LAnm/giphy.gif" class="gif-main">
+            <h1>¡Excelente, Nathaly! ❤️</h1>
+            <p>Este <b>Sábado 14 de Febrero</b> prepárate.</p>
+            <p>¿A dónde prefieres que te lleve?</p>
+            
+            <div class="opciones-comida">
+                <button class="lugar-btn" onclick="mostrarConfirmacion('TreFratelli 🍝')">TreFratelli 🍝 <span>🇮🇹</span></button>
+                <button class="lugar-btn" onclick="mostrarConfirmacion('Casa Escobar 🥩')">Casa Escobar 🥩 <span>🍷</span></button>
+                <button class="lugar-btn" onclick="mostrarConfirmacion('Nación Sushi 🍣')">Nación Sushi 🍣 <span>🥢</span></button>
+                <button class="lugar-btn" onclick="mostrarConfirmacion('San Martín ☕🥐')">San Martín ☕🥐 <span>🥖</span></button>
+            </div>
+        </div>
+
+        <div id="pantallaFinal" class="hidden">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCH&ep=v1_internal_gif_by_id/l4pTdcifPKUYMDRBK/giphy.gif" class="gif-main">
+            <h1>¡Gracias por decir que sí! ❤️</h1>
+            <p>Nathaly, gracias por ser la mejor novia del mundo. Eres mi persona favorita.</p>
+            <h2 style="color: #ff4081;">¡Te amo mucho! 😍✨</h2>
+            <p>Nos vemos el sábado...</p>
+        </div>
+
+        <div id="overlay" class="overlay hidden"></div>
+        <div id="confirmModal" class="hidden">
+            <h2>¿Estás segura, Nathaly? ❤️</h2>
+            <p id="lugarTexto"></p>
+            <div class="buttons">
+                <button id="confirmYes" style="background-color: #4caf50; color: white;">¡Sí, segurísima!</button>
+                <button onclick="cerrarConfirmacion()" style="background-color: #f44336; color: white;">Pensarlo más</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const pantalla1 = document.getElementById('pantalla1');
+        const pantalla2 = document.getElementById('pantalla2');
+        const pantallaFinal = document.getElementById('pantallaFinal');
+        const overlay = document.getElementById('overlay');
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmYes = document.getElementById('confirmYes');
+
+        const TU_TELEFONO = "50240959413"; 
+        let lugarSeleccionado = "";
+
+        // Botón No
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        // Click en Sí inicial
+        yesBtn.addEventListener('click', () => {
+            pantalla1.classList.add('hidden');
+            pantalla2.classList.remove('hidden');
+            startHearts();
+        });
+
+        function mostrarConfirmacion(lugar) {
+            lugarSeleccionado = lugar;
+            document.getElementById('lugarTexto').innerText = "Elegiste: " + lugar;
+            overlay.classList.remove('hidden');
+            confirmModal.classList.remove('hidden');
+        }
+
+        function cerrarConfirmacion() {
+            overlay.classList.add('hidden');
+            confirmModal.classList.add('hidden');
+        }
+
+        // Al confirmar lugar
+        confirmYes.addEventListener('click', () => {
+            const mensaje = encodeURIComponent(`¡Hola! ❤️ Soy Nathaly. ¡Ya lo decidí y estoy segurísima! Me encantaría que fuéramos a ${lugarSeleccionado} el sábado 14. ¡Te amo!`);
+            const url = `https://wa.me/${TU_TELEFONO}?text=${mensaje}`;
+            
+            // Abrir WhatsApp
+            window.open(url, '_blank');
+            
+            // Ocultar modal y mostrar pantalla final
+            cerrarConfirmacion();
+            pantalla2.classList.add('hidden');
+            pantallaFinal.classList.remove('hidden');
+        });
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
